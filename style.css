@@ -8,7 +8,7 @@
 }
 
 html {
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -383,6 +383,30 @@ body {
 
 .register-btn:hover svg {
   transform: translateX(3px);
+}
+
+/* ===== ABOUT SECTION ===== */
+.about-section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 4rem 2rem 2rem;
+  text-align: center;
+}
+
+.about-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.01em;
+}
+
+.about-text {
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #555;
 }
 
 /* ===== TESTIMONIALS ===== */
