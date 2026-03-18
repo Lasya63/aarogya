@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aarogya — AI-Based Disease Detection. A futuristic medical AI visualization powered by scroll-driven animation." />
+  <title>Aarogya — AI-Based Disease Detection</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen">
+    <div class="loading-logo">Aarogya</div>
+    <div class="loading-subtitle">Loading Experience</div>
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="loading-percent" id="loading-percent">0%</div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <span class="nav-logo-icon">⚕</span>
+      <span class="nav-logo-text">Aarogya</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about" class="nav-link" id="nav-about">About</a>
+      <a href="#login" class="nav-btn" id="nav-login">Login</a>
+    </div>
+  </nav>
+
+  <!-- PARTICLE BACKGROUND -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- SCROLL CONTAINER (provides scroll height) -->
+  <div id="scroll-container"></div>
+
+  <!-- ANIMATION CANVAS (fixed, renders frames) -->
+  <canvas id="animation-canvas"></canvas>
+
+  <!-- SCROLL INDICATOR (visible at start) -->
+  <div id="scroll-indicator">
+    <span class="scroll-text">Scroll to explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+
+  <!-- FRAME COUNTER -->
+  <div id="frame-counter">1 / 240</div>
+
+  <!-- PROGRESS DOTS (right sidebar) -->
+  <div id="progress-dots"></div>
+
+  <!-- CONTENT SECTION (below the animation) -->
+  <section id="content-section">
+
+    <!-- Register CTA -->
+    <div class="register-cta">
+      <h2 class="cta-heading">Ready to Experience the Future of Healthcare?</h2>
+      <p class="cta-desc">Join thousands using AI-powered diagnostics for early disease detection.</p>
+      <a href="#register" class="register-btn" id="register-btn">
+        <span>Register Now</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="testimonials" id="testimonials">
+      <h2 class="section-title">What People Are Saying</h2>
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"Aarogya detected early signs of a retinal condition that I had no idea about. The AI analysis was incredibly detailed and accurate."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">DR</div>
+            <div class="author-info">
+              <div class="author-name">Dr. Rohan Mehta</div>
+              <div class="author-role">Ophthalmologist, Mumbai</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"As a cardiologist, I was impressed by the ECG analysis capabilities. It's like having an AI co-pilot for diagnostics."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SP</div>
+            <div class="author-info">
+              <div class="author-name">Dr. Sneha Patel</div>
+              <div class="author-role">Cardiologist, Delhi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"The brain scan analysis helped us catch a tumor in its earliest stages. This technology is genuinely saving lives."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AK</div>
+            <div class="author-info">
+              <div class="author-name">Dr. Arun Kumar</div>
+              <div class="author-role">Neurologist, Bangalore</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>© 2026 Aarogya — AI-Based Disease Detection. All rights reserved.</p>
+    </footer>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
