@@ -3,11 +3,6 @@
 .env.local
 .env.*.local
 
-# Large frame folders (optional - remove if you want them on GitHub)
-light/
-actual/
-pics/
-
 # OS files
 .DS_Store
 Thumbs.db
