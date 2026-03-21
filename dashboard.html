@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarogya — Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-logo-icon">⚕</span>
+      <span class="sidebar-logo-text">Aarogya</span>
+      <button class="sidebar-toggle" id="sidebar-toggle" title="Collapse">‹</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="overview" title="Overview">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Overview</span>
+      </a>
+      <a href="#" class="nav-item" data-section="skin" title="Skin Analysis">
+        <span class="nav-icon">🩹</span>
+        <span class="nav-label">Skin</span>
+      </a>
+      <a href="#" class="nav-item" data-section="eye" title="Eye Analysis">
+        <span class="nav-icon">👁️</span>
+        <span class="nav-label">Eye</span>
+      </a>
+      <a href="#" class="nav-item" data-section="oral" title="Oral Analysis">
+        <span class="nav-icon">🦷</span>
+        <span class="nav-label">Oral</span>
+      </a>
+      <a href="#" class="nav-item" data-section="profile" title="Profile">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">Profile</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="signout-btn" id="signout-btn" title="Sign Out">
+        <span class="nav-icon">🚪</span>
+        <span class="nav-label">Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main-content">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+        <div class="topbar-title" id="topbar-title">Overview</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-greeting" id="topbar-greeting">Welcome back!</div>
+        <div class="user-avatar" id="user-avatar">?</div>
+      </div>
+    </header>
+
+    <!-- TOAST -->
+    <div id="dash-toast" class="dash-toast"></div>
+
+    <!-- ═══════════════ OVERVIEW SECTION ═══════════════ -->
+    <section class="section active" id="section-overview">
+      <div class="section-hero">
+        <div class="section-hero-text">
+          <h1 id="welcome-name">Welcome</h1>
+          <p>Your AI-powered health dashboard. Select a module to run diagnostics.</p>
+        </div>
+        <div class="section-hero-badge">AI Ready</div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="stat-card" data-goto="skin">
+          <div class="stat-card-icon skin-icon">🩹</div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Skin Scans</div>
+            <div class="stat-card-num" id="skin-count">0</div>
+          </div>
+          <div class="stat-card-action">Analyse →</div>
+        </div>
+        <div class="stat-card" data-goto="eye">
+          <div class="stat-card-icon eye-icon">👁️</div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Eye Scans</div>
+            <div class="stat-card-num" id="eye-count">0</div>
+          </div>
+          <div class="stat-card-action">Analyse →</div>
+        </div>
+        <div class="stat-card" data-goto="oral">
+          <div class="stat-card-icon oral-icon">🦷</div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Oral Scans</div>
+            <div class="stat-card-num" id="oral-count">0</div>
+          </div>
+          <div class="stat-card-action">Analyse →</div>
+        </div>
+        <div class="stat-card" data-goto="profile">
+          <div class="stat-card-icon profile-icon">👤</div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Profile</div>
+            <div class="stat-card-num" id="overview-profile-name">—</div>
+          </div>
+          <div class="stat-card-action">Edit →</div>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <div class="info-banner-icon">⚕</div>
+        <div>
+          <strong>Tip:</strong> Upload a clear, well-lit photo for best AI diagnostic accuracy. Results are delivered in under 2 seconds.
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SKIN SECTION ═══════════════ -->
+    <section class="section" id="section-skin">
+      <div class="section-header">
+        <h2>🩹 Skin Analysis</h2>
+        <p>Upload a skin image for AI-powered condition detection.</p>
+      </div>
+      <div class="upload-zone" id="skin-upload-zone">
+        <div class="upload-icon">📷</div>
+        <p>Drag & drop or <strong>click to upload</strong> skin image</p>
+        <input type="file" id="skin-file" accept="image/*" hidden />
+        <span class="upload-hint">PNG, JPG, WEBP · max 10MB</span>
+      </div>
+      <div class="coming-soon-badge">🤖 AI model coming soon</div>
+      <div class="scan-history" id="skin-history">
+        <h3>Recent Scans</h3>
+        <p class="empty-history">No skin scans yet.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ EYE SECTION ═══════════════ -->
+    <section class="section" id="section-eye">
+      <div class="section-header">
+        <h2>👁️ Eye Analysis</h2>
+        <p>Upload a fundus or eye image for retinal disease detection.</p>
+      </div>
+      <div class="upload-zone" id="eye-upload-zone">
+        <div class="upload-icon">📷</div>
+        <p>Drag & drop or <strong>click to upload</strong> eye image</p>
+        <input type="file" id="eye-file" accept="image/*" hidden />
+        <span class="upload-hint">PNG, JPG, WEBP · max 10MB</span>
+      </div>
+      <div class="coming-soon-badge">🤖 AI model coming soon</div>
+      <div class="scan-history" id="eye-history">
+        <h3>Recent Scans</h3>
+        <p class="empty-history">No eye scans yet.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ORAL SECTION ═══════════════ -->
+    <section class="section" id="section-oral">
+      <div class="section-header">
+        <h2>🦷 Oral Analysis</h2>
+        <p>Upload an oral cavity image for dental AI diagnostics.</p>
+      </div>
+      <div class="upload-zone" id="oral-upload-zone">
+        <div class="upload-icon">📷</div>
+        <p>Drag & drop or <strong>click to upload</strong> oral image</p>
+        <input type="file" id="oral-file" accept="image/*" hidden />
+        <span class="upload-hint">PNG, JPG, WEBP · max 10MB</span>
+      </div>
+      <div class="coming-soon-badge">🤖 AI model coming soon</div>
+      <div class="scan-history" id="oral-history">
+        <h3>Recent Scans</h3>
+        <p class="empty-history">No oral scans yet.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PROFILE SECTION ═══════════════ -->
+    <section class="section" id="section-profile">
+      <div class="section-header">
+        <h2>👤 My Profile</h2>
+        <p>Your personal details — saved to your account.</p>
+      </div>
+
+      <div class="profile-layout">
+        <!-- Avatar card -->
+        <div class="profile-avatar-card">
+          <div class="profile-avatar-circle" id="profile-avatar-big">?</div>
+          <div class="profile-name-big" id="profile-name-big">Loading…</div>
+          <div class="profile-email-big" id="profile-email-big"></div>
+          <div class="profile-member-since" id="profile-member-since"></div>
+        </div>
+
+        <!-- Edit form -->
+        <div class="profile-form-card">
+          <h3>Edit Details</h3>
+          <form id="profile-form">
+            <div class="pf-group">
+              <label>Full Name</label>
+              <input type="text" id="pf-name" placeholder="Your full name" />
+            </div>
+            <div class="pf-group">
+              <label>Email</label>
+              <input type="email" id="pf-email" disabled />
+            </div>
+            <div class="pf-group">
+              <label>Phone</label>
+              <input type="tel" id="pf-phone" placeholder="+91 XXXXX XXXXX" />
+            </div>
+            <div class="pf-row">
+              <div class="pf-group">
+                <label>Date of Birth</label>
+                <input type="date" id="pf-dob" />
+              </div>
+              <div class="pf-group">
+                <label>Gender</label>
+                <select id="pf-gender">
+                  <option value="">Select</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                  <option value="prefer-not">Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="save-btn" id="save-profile-btn">Save Changes</button>
+          </form>
+
+          <!-- Stats mini summary -->
+          <div class="profile-stats">
+            <div class="ps-item"><span class="ps-num" id="ps-skin">0</span><span>Skin Scans</span></div>
+            <div class="ps-item"><span class="ps-num" id="ps-eye">0</span><span>Eye Scans</span></div>
+            <div class="ps-item"><span class="ps-num" id="ps-oral">0</span><span>Oral Scans</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore-compat.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

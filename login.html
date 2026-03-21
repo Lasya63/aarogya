@@ -8,26 +8,27 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
 </head>
 <body>
-  
+
   <div class="background-particles" id="particles"></div>
 
   <div class="back-link">
-    <a href="index.html">← Back to Home</a>
+    <a href="landing.html">← Back to Home</a>
   </div>
 
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
   <div class="auth-container" id="auth-container">
-    
+
     <!-- Sign Up Form -->
     <div class="form-container sign-up-container">
-      <form action="#">
+      <form id="signup-form" action="#">
         <h1>Create Account</h1>
         <div class="social-container">
-          <a href="#" class="social">G</a>
-          <a href="#" class="social">in</a>
-          <a href="#" class="social">X</a>
+          <a href="#" class="social" id="google-signup">G</a>
         </div>
         <span>or use your email for registration</span>
-        
+
         <div class="input-group">
           <input type="text" id="su-name" placeholder=" " required />
           <label for="su-name">Full Name</label>
@@ -37,25 +38,23 @@
           <label for="su-email">Email</label>
         </div>
         <div class="input-group">
-          <input type="password" id="su-pwd" placeholder=" " required />
-          <label for="su-pwd">Password</label>
+          <input type="password" id="su-pwd" placeholder=" " required minlength="6" />
+          <label for="su-pwd">Password (min 6 chars)</label>
         </div>
-        
-        <button class="primary-btn">Sign Up</button>
+
+        <button type="submit" class="primary-btn" id="signup-btn">Sign Up</button>
       </form>
     </div>
 
     <!-- Sign In Form -->
     <div class="form-container sign-in-container">
-      <form action="#">
+      <form id="signin-form" action="#">
         <h1>Sign In</h1>
         <div class="social-container">
-          <a href="#" class="social">G</a>
-          <a href="#" class="social">in</a>
-          <a href="#" class="social">X</a>
+          <a href="#" class="social" id="google-signin">G</a>
         </div>
         <span>or use your account</span>
-        
+
         <div class="input-group">
           <input type="email" id="si-email" placeholder=" " required />
           <label for="si-email">Email</label>
@@ -64,21 +63,19 @@
           <input type="password" id="si-pwd" placeholder=" " required />
           <label for="si-pwd">Password</label>
         </div>
-        <a href="#" class="forgot-pass">Forgot your password?</a>
-        <button class="primary-btn">Sign In</button>
+        <a href="#" class="forgot-pass" id="forgot-link">Forgot your password?</a>
+        <button type="submit" class="primary-btn" id="signin-btn">Sign In</button>
       </form>
     </div>
 
-    <!-- Overlay Panel (The Sliding Part) -->
+    <!-- Overlay Panel -->
     <div class="overlay-container">
       <div class="overlay">
-        <!-- Left Overlay (shown when Sign Up is active) -->
         <div class="overlay-panel overlay-left">
           <h1>Welcome Back!</h1>
           <p>To keep connected with us please login with your personal info</p>
           <button class="ghost-btn" id="signIn">Sign In</button>
         </div>
-        <!-- Right Overlay (shown when Sign In is active) -->
         <div class="overlay-panel overlay-right">
           <h1>Hello, Friend!</h1>
           <p>Enter your personal details and start your journey with Aarogya AI</p>
@@ -86,9 +83,13 @@
         </div>
       </div>
     </div>
-    
+
   </div>
 
+  <!-- Firebase v9 CDN (compat mode = works without bundler) -->
+  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore-compat.js"></script>
   <script src="login.js"></script>
 </body>
 </html>
